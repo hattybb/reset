@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Reset</title>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Reset" />
+<meta name="theme-color" content="#EEF1E8" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect width='180' height='180' rx='40' fill='%233F7A50'/%3E%3Ctext x='90' y='124' font-size='96' text-anchor='middle' fill='%23F3D98C' font-family='Georgia,serif'%3E%E2%9C%BF%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EEF1E8; --bg2:#E4E9DA; --ink:#20382B; --ink-soft:#46604F;
+    --sage:#6E8B6A; --green:#3F7A50; --gold:#DDA01F; --gold-soft:#F3D98C;
+    --clay:#9A5A52; --plum:#7A4A66; --berry:#4E5FA0;
+    --surface:#FBFCF7; --surface-2:#F4F6EE; --line:#D6DCC9;
+    --shadow:0 10px 30px rgba(32,56,43,.10), 0 2px 6px rgba(32,56,43,.06);
+    --display:"Fraunces", Georgia, serif; --body:"Inter", system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{font-family:var(--body);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(120% 80% at 50% -10%, var(--bg) 0%, var(--bg2) 70%, #DCE2D0 100%);
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
+  .wrap{max-width:480px;margin:0 auto;padding:18px 18px 60px;}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 2px 14px;}
+  .brand .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);font-weight:600;}
+  .brand h1{font-family:var(--display);font-weight:500;font-size:30px;line-height:1;margin:4px 0 0;letter-spacing:-.01em;}
+  .daychip{flex:none;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 12px;box-shadow:var(--shadow);}
+  .daychip .num{font-family:var(--display);font-size:22px;font-weight:600;line-height:1;color:var(--green);}
+  .daychip .lab{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px;}
+  .track{display:flex;gap:5px;justify-content:space-between;margin:0 2px 16px;}
+  .track .pip{flex:1;height:6px;border-radius:6px;background:var(--line);transition:.3s;}
+  .track .pip.done{background:linear-gradient(90deg,var(--green),var(--sage));}
+  .track .pip.today{background:var(--gold);transform:scaleY(1.6);}
+
+  .hero{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:22px 20px 20px;box-shadow:var(--shadow);overflow:hidden;}
+  .hero.fire{animation:flash .9s ease;}
+  @keyframes flash{0%{box-shadow:0 0 0 0 rgba(221,160,31,.55), var(--shadow);}100%{box-shadow:0 0 0 26px rgba(221,160,31,0), var(--shadow);}}
+  .ringwrap{display:flex;justify-content:center;margin-bottom:4px;}
+  .ring{position:relative;width:200px;height:200px;}
+  .ring svg{transform:rotate(-90deg);display:block;}
+  .ring .bg{stroke:var(--surface-2);}
+  .ring .fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .9s linear, stroke .4s;}
+  .ring.alert .fg{stroke:var(--gold);}
+  .ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px;}
+  .emoji{font-size:38px;line-height:1;margin-bottom:7px;}
+  .action{font-family:var(--display);font-size:20px;font-weight:500;line-height:1.12;letter-spacing:-.01em;}
+  .tag{margin-top:8px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--sage);padding:4px 10px;border-radius:20px;display:inline-block;}
+  .tag.hydrate{background:var(--berry);} .tag.supp{background:var(--green);} .tag.move{background:var(--clay);} .tag.breathe{background:var(--plum);}
+  .countdown{text-align:center;margin:4px 0;font-size:13px;color:var(--ink-soft);}
+  .countdown b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;}
+  .resting{color:var(--clay);font-weight:600;}
+  .note{font-size:12px;color:var(--ink-soft);text-align:center;margin:6px 6px 2px;line-height:1.4;min-height:14px;}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;}
+  button{font-family:var(--body);font-weight:600;border:none;cursor:pointer;border-radius:15px;font-size:15px;padding:13px;transition:transform .08s,background .2s,opacity .2s;}
+  button:active{transform:scale(.97);}
+  .btn-done{grid-column:1 / -1;background:var(--green);color:#fff;font-size:16px;box-shadow:0 6px 16px rgba(63,122,80,.3);}
+  .btn-ghost{background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);}
+  .btn-cant{grid-column:1 / -1;background:transparent;color:var(--clay);border:1px dashed #d7b3ad;font-size:13.5px;padding:11px;}
+
+  .control{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 4px;}
+  .btn-timer{flex:1;background:var(--gold);color:#3a2c00;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .btn-timer.running{background:var(--surface);color:var(--ink-soft);border:1px solid var(--line);}
+  .seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:3px;flex:none;}
+  .seg button{padding:9px 12px;border-radius:11px;font-size:13px;background:transparent;color:var(--ink-soft);}
+  .seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
+  .quick button{padding:16px 12px;border-radius:18px;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:var(--shadow);}
+  .quick .q-emoji{font-size:24px;}
+  .btn-why{background:var(--plum);color:#fff;}
+  .btn-sugar{background:var(--gold);color:#3a2c00;}
+  .btn-meal{background:var(--green);color:#fff;}
+  .btn-fridge{background:var(--surface);color:var(--ink);border:1px solid var(--line);}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-top:16px;}
+  .card h2{font-family:var(--display);font-weight:500;font-size:18px;margin:0 0 12px;}
+  .dozen{display:flex;flex-direction:column;gap:9px;}
+  .dz{display:flex;align-items:center;gap:11px;}
+  .dz .e{font-size:18px;width:24px;text-align:center;flex:none;}
+  .dz .nm{flex:1;font-size:13.5px;}
+  .dz .bar{flex:1.4;height:8px;border-radius:8px;background:var(--surface-2);overflow:hidden;}
+  .dz .bar i{display:block;height:100%;width:0;background:var(--green);border-radius:8px;transition:width .5s;}
+  .dz .ct{font-size:12px;color:var(--sage);font-weight:600;font-variant-numeric:tabular-nums;width:34px;text-align:right;flex:none;}
+  .dz.full .ct{color:var(--gold);}
+  .dz .plus{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-soft);font-size:16px;padding:0;line-height:1;}
+
+  details summary{list-style:none;cursor:pointer;font-family:var(--display);font-weight:500;font-size:18px;display:flex;justify-content:space-between;align-items:center;}
+  details summary::-webkit-details-marker{display:none;}
+  details summary .chev{transition:.2s;color:var(--sage);font-size:14px;}
+  details[open] summary .chev{transform:rotate(180deg);}
+  .row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;gap:10px;}
+  .row:last-child{border-bottom:none;}
+  .row .lab small{display:block;color:var(--ink-soft);font-size:11.5px;margin-top:2px;}
+  .row input[type=time]{font-family:var(--body);font-size:14px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--surface-2);color:var(--ink);}
+  .tog{width:46px;height:27px;border-radius:20px;background:var(--line);position:relative;flex:none;transition:.2s;cursor:pointer;}
+  .tog.on{background:var(--green);} .tog::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+  .tog.on::after{transform:translateX(19px);}
+  .flag{font-size:10px;color:var(--clay);background:#f6e7e4;padding:2px 6px;border-radius:6px;margin-left:6px;white-space:nowrap;}
+
+  textarea,input[type=url],input[type=text]{width:100%;font-family:var(--body);font-size:15px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface-2);color:var(--ink);resize:vertical;}
+  .hint{font-size:12px;color:var(--ink-soft);margin:8px 2px;line-height:1.4;}
+  .resp{margin-top:12px;padding:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;}
+  .resp.empty{display:none;}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .foot{text-align:center;font-size:11.5px;color:var(--sage);margin-top:20px;line-height:1.5;padding:0 10px;}
+  .reset-link{color:var(--clay);text-decoration:underline;cursor:pointer;}
+
+  .overlay{position:fixed;inset:0;background:rgba(20,30,24,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:60;padding:22px;}
+  .overlay.show{display:flex;}
+  .sheet{background:var(--surface);border-radius:26px;padding:26px 22px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:86dvh;overflow-y:auto;}
+  .sheet .sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:8px;}
+  .sheet h3{font-family:var(--display);font-weight:500;font-size:22px;margin:0 0 16px;}
+  .reasons{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+  .reason{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.4;}
+  .reason .e{font-size:22px;flex:none;}
+  .sugar-script{font-size:17px;line-height:1.5;font-family:var(--display);font-weight:400;margin:6px 0 20px;}
+  .sheet .close{width:100%;background:var(--green);color:#fff;}
+  .sheet .close.soft{background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);margin-top:9px;}
+
+  .banner{position:fixed;left:0;right:0;bottom:0;transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.9,.3,1);z-index:50;padding:0 12px calc(12px + env(safe-area-inset-bottom));}
+  .banner.show{transform:translateY(0);}
+  .banner .inner{max-width:480px;margin:0 auto;background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 -6px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:12px;}
+  .banner .e{font-size:26px;} .banner .txt{flex:1;font-size:14px;line-height:1.3;}
+  .banner .txt small{display:block;color:var(--gold-soft);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px;}
+  .banner button{background:var(--gold);color:#3a2c00;padding:9px 14px;font-size:13px;border-radius:12px;flex:none;}
+
+  .setup-note{background:#fbf2dd;border:1px solid var(--gold-soft);border-radius:14px;padding:12px 14px;font-size:13px;color:#6a5410;margin-top:14px;line-height:1.45;}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="eyebrow">Two-week reset</div><h1>Little &amp; often</h1></div>
+    <div class="daychip"><div class="num" id="dayNum">1</div><div class="lab">of 14</div></div>
+  </header>
+  <div class="track" id="track"></div>
+
+  <div class="hero" id="hero">
+    <div class="ringwrap"><div class="ring" id="ring">
+      <svg width="200" height="200" viewBox="0 0 200 200">
+        <circle class="bg" cx="100" cy="100" r="90" fill="none" stroke-width="13"/>
+        <circle class="fg" id="ringFg" cx="100" cy="100" r="90" fill="none" stroke-width="13" stroke-dasharray="565.5" stroke-dashoffset="0"/>
+      </svg>
+      <div class="center">
+        <div class="emoji" id="emoji">🌱</div>
+        <div class="action" id="action">Tap start to begin</div>
+        <div class="tag hydrate" id="tag">Ready</div>
+      </div>
+    </div></div>
+    <div class="countdown" id="countdown">Paused — tap start when ready</div>
+    <div class="note" id="note"></div>
+    <div class="actions">
+      <button class="btn-done" id="btnDone">Done — next nudge</button>
+      <button class="btn-ghost" id="btnShuffle">Different idea</button>
+      <button class="btn-ghost" id="btnSnooze">Snooze 5 min</button>
+      <button class="btn-cant" id="btnCant">Can't do this right now → give me something I can</button>
+    </div>
+  </div>
+
+  <div class="control">
+    <button class="btn-timer" id="btnTimer">▶ Start reminders</button>
+    <div class="seg" id="intervalSeg"><button data-int="30">30 min</button><button data-int="60" class="on">60 min</button></div>
+  </div>
+
+  <div class="quick">
+    <button class="btn-why" id="btnWhy"><span class="q-emoji">💗</span>Why I'm doing this</button>
+    <button class="btn-sugar" id="btnSugar"><span class="q-emoji">🍫</span>Sugar craving</button>
+    <button class="btn-meal" id="btnMeal"><span class="q-emoji">🎙️</span>Log a meal</button>
+    <button class="btn-fridge" id="btnFridge"><span class="q-emoji">🧊</span>What should I eat?</button>
+  </div>
+
+  <div class="card">
+    <h2>Today's Daily Dozen</h2>
+    <div class="dozen" id="dozen"></div>
+    <button class="btn-ghost" id="btnSummary" style="width:100%;margin-top:14px;">How did I do today?</button>
+    <div class="resp empty" id="summaryOut"></div>
+  </div>
+
+  <div class="card" id="mealCard">
+    <details id="mealDetails"><summary>Log a meal <span class="chev">▾</span></summary>
+      <p class="hint">Tap the box, then the <b>microphone on your keyboard</b>, and just say what you ate. Claude ticks off your Daily Dozen and switches off anything you've already covered.</p>
+      <textarea id="mealText" rows="2" placeholder="e.g. lentil dahl with spinach, brown rice and a turmeric tadka"></textarea>
+      <button class="btn-meal" id="btnMealSend" style="width:100%;margin-top:10px;">Log it</button>
+      <div class="resp empty" id="mealOut"></div>
+    </details>
+  </div>
+
+  <div class="card" id="fridgeCard">
+    <details id="fridgeDetails"><summary>What should I eat? <span class="chev">▾</span></summary>
+      <p class="hint">Say what's in the fridge and Claude suggests a meal, leaning toward whatever you're still short on today.</p>
+      <textarea id="fridgeText" rows="2" placeholder="e.g. spinach, chickpeas, half a red pepper, tomatoes, brown rice"></textarea>
+      <button id="btnFridgeSend" style="width:100%;margin-top:10px;background:var(--green);color:#fff;">Suggest a meal</button>
+      <div class="resp empty" id="fridgeOut"></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <details><summary>Reminders on the list <span class="chev">▾</span></summary>
+      <p class="hint">Turn items on or off. The ones marked <span class="flag">ask GP</span> are the concentrated spice/botanical doses — flip them on once your doctor's happy.</p>
+      <div id="reminderList"></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <details><summary>History <span class="chev">▾</span></summary>
+      <div id="history" style="margin-top:10px;"></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <details><summary>Settings <span class="chev">▾</span></summary>
+      <div style="margin-top:8px;">
+        <div class="row"><div class="lab">Active hours <small>No nudges outside this</small></div>
+          <div style="display:flex;gap:6px;align-items:center;"><input type="time" id="startTime" value="07:00"><span>–</span><input type="time" id="endTime" value="21:00"></div></div>
+        <div class="row"><div class="lab">Chime</div><div class="tog on" id="togSound"></div></div>
+        <div class="row"><div class="lab">Vibrate</div><div class="tog on" id="togVibe"></div></div>
+        <div class="row"><div class="lab">Phone notifications</div><div class="tog" id="togNotif"></div></div>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="lab" style="font-size:13.5px;font-weight:600;margin-bottom:6px;">Claude backend URL</div>
+        <input type="url" id="backendUrl" placeholder="https://your-name-reset.web.val.run">
+        <p class="hint">Powers meal logging, the summary and the fridge helper. Paste the link from your Val Town backend. The offline features work without it.</p>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="lab" style="font-size:13.5px;font-weight:600;margin-bottom:6px;">My reasons (edit freely)</div>
+        <textarea id="reasonsEdit" rows="5"></textarea>
+        <button class="btn-ghost" id="saveReasons" style="width:100%;margin-top:8px;">Save my reasons</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="foot">A gentle reset, not a crash. <br><span class="reset-link" id="resetLink">Start the 14 days over</span></div>
+</div>
+
+<div class="overlay" id="whyOverlay"><div class="sheet">
+  <div class="sub">Why I'm doing this</div>
+  <h3>Read this slowly.</h3>
+  <div class="reasons" id="reasonsView"></div>
+  <button class="close" id="whyClose">I've got this</button>
+</div></div>
+
+<div class="overlay" id="sugarOverlay"><div class="sheet">
+  <div class="sub">Craving something sweet?</div>
+  <h3>Try this instead.</h3>
+  <div class="sugar-script" id="sugarScript"></div>
+  <button class="close" id="sugarAnother">Give me another</button>
+  <button class="close soft" id="sugarClose">Done, I'm good</button>
+</div></div>
+
+<div class="banner" id="banner"><div class="inner">
+  <div class="e" id="bannerE">🍵</div>
+  <div class="txt"><small>Time for a nudge</small><span id="bannerT"></span></div>
+  <button id="bannerBtn">Got it</button>
+</div></div>
+
+<script>
+"use strict";
+const mem={}; let hasLocal=false;
+try{localStorage.setItem("__t","1");localStorage.removeItem("__t");hasLocal=true;}catch(_){}
+const store={
+  get(k){ if(hasLocal){try{return localStorage.getItem(k);}catch(_){}} return (k in mem)?mem[k]:null; },
+  set(k,v){ if(hasLocal){try{localStorage.setItem(k,v);return;}catch(_){}} mem[k]=v; }
+};
+
+const DOZEN=[
+  {k:"beans",   e:"🫘", nm:"Beans / lentils", goal:3},
+  {k:"berries", e:"🫐", nm:"Berries", goal:1},
+  {k:"fruit",   e:"🍎", nm:"Other fruit", goal:3},
+  {k:"cruc",    e:"🥦", nm:"Cruciferous veg", goal:1},
+  {k:"greens",  e:"🥬", nm:"Greens", goal:2},
+  {k:"veg",     e:"🥕", nm:"Other veg", goal:2},
+  {k:"flax",    e:"🌱", nm:"Flaxseed", goal:1},
+  {k:"nuts",    e:"🥜", nm:"Nuts / seeds", goal:1},
+  {k:"spices",  e:"🟡", nm:"Herbs / spices", goal:1},
+  {k:"grains",  e:"🌾", nm:"Whole grains", goal:3},
+  {k:"drinks",  e:"💧", nm:"Beverages", goal:5},
+  {k:"exercise",e:"🏃", nm:"Exercise", goal:1},
+];
+const dozenKeys=DOZEN.map(d=>d.k);
+
+const POOL=[
+  {id:"water",   cat:"hydrate", e:"💧", t:"Drink a tall glass of water", cap:null, anywhere:true, on:true, satisfies:"drinks"},
+  {id:"gtea",    cat:"hydrate", e:"🍵", t:"A cup of green tea", cap:3, anywhere:false, on:true, satisfies:"drinks", note:"Capped at 3 — caffeine."},
+  {id:"hibiscus",cat:"hydrate", e:"🌺", t:"Your evening cup of hibiscus tea", cap:1, anywhere:false, on:true, evening:true, satisfies:"drinks"},
+
+  {id:"b12",     cat:"supp", e:"💊", t:"Take your B12", cap:1, anywhere:true, on:true},
+  {id:"vitd",    cat:"supp", e:"☀️", t:"Take your vitamin D", cap:1, anywhere:true, on:true},
+  {id:"omega",   cat:"supp", e:"🟠", t:"Take your algae omega-3 (DHA)", cap:1, anywhere:true, on:true},
+  {id:"turmeric",cat:"supp", e:"🟡", t:"Take your turmeric capsule", cap:1, anywhere:true, on:true, satisfies:"spices"},
+  {id:"garlic",  cat:"supp", e:"🧄", t:"Quarter-tsp garlic powder", cap:1, anywhere:false, on:false, gp:true, satisfies:"spices"},
+  {id:"amla",    cat:"supp", e:"🟢", t:"Quarter-tsp amla (gooseberry) powder", cap:1, anywhere:false, on:false, gp:true, satisfies:"spices"},
+  {id:"blackcumin",cat:"supp",e:"⚫", t:"Quarter-tsp black cumin", cap:1, anywhere:false, on:false, gp:true, satisfies:"spices"},
+  {id:"cumin",   cat:"supp", e:"🟤", t:"Half-tsp cumin (lunch / dinner)", cap:2, anywhere:false, on:false, gp:true, satisfies:"spices"},
+  {id:"ginger",  cat:"supp", e:"🫚", t:"1 tsp ground ginger", cap:1, anywhere:false, on:false, gp:true, satisfies:"spices"},
+  {id:"yeast",   cat:"supp", e:"🟨", t:"2 tsp nutritional yeast", cap:1, anywhere:false, on:false, gp:true},
+
+  {id:"nuts",    cat:"supp", e:"🥜", t:"A small handful of nuts or seeds", cap:1, anywhere:true, on:true, satisfies:"nuts"},
+  {id:"brazil",  cat:"supp", e:"🌰", t:"One or two Brazil nuts (selenium top-up)", cap:1, anywhere:true, on:true, brazilEvery:30, satisfies:"nuts", note:"Spaced out — Brazil nuts are very selenium-rich, so a couple now and then is plenty."},
+
+  {id:"deadlift",cat:"move", e:"🏋️", t:"10 kettlebell deadlifts", cap:null, anywhere:false, on:true, satisfies:"exercise", note:"Hinge from the hips, exhale on the lift. Ease off if your pelvic floor feels strained."},
+  {id:"deadbug", cat:"move", e:"🐞", t:"10 dead bugs", cap:null, anywhere:false, on:true, satisfies:"exercise", note:"Press your low back into the floor."},
+  {id:"bridge",  cat:"move", e:"🍑", t:"15 glute bridges", cap:null, anywhere:false, on:true, satisfies:"exercise"},
+  {id:"pelvic",  cat:"move", e:"🌸", t:"A set of pelvic floor squeezes", cap:null, anywhere:true, on:true, satisfies:"exercise", note:"Squeeze as if stopping a wee, hold a few seconds, fully release. 8 to 10 of those."},
+  {id:"squat",   cat:"move", e:"🦵", t:"12 bodyweight squats", cap:null, anywhere:true, on:true, satisfies:"exercise"},
+  {id:"calf",    cat:"move", e:"🧍", t:"15 calf raises", cap:null, anywhere:true, on:true, satisfies:"exercise"},
+  {id:"walk",    cat:"move", e:"🚶", t:"A brisk 2-minute walk", cap:null, anywhere:true, on:true, satisfies:"exercise"},
+  {id:"posture", cat:"move", e:"💪", t:"Roll your shoulders back, reset your posture", cap:null, anywhere:true, on:true},
+
+  {id:"breath",  cat:"breathe", e:"🫁", t:"5 slow, deep breaths", cap:null, anywhere:true, on:true},
+  {id:"stretch", cat:"breathe", e:"🧘", t:"30-second neck & shoulder stretch", cap:null, anywhere:true, on:true},
+];
+const byId=id=>POOL.find(p=>p.id===id);
+const CATNAME={hydrate:"Hydrate",supp:"Top-up",move:"Move",breathe:"Breathe"};
+
+const SUGAR=[
+  "Take ONE square of dark chocolate from the fridge — put the rest straight back. Sit down, eat it slowly and really taste it. Then get up and go do one small thing.",
+  "Pour a tall glass of cold water and drink it down. Set a 10-minute timer. Most cravings pass before it rings.",
+  "A few frozen grapes or berries straight from the freezer — cold and sweet, and slow to eat one by one.",
+  "Make a mug of hibiscus or peppermint tea. Wrap both hands around it and sip. The warmth and the ritual take the edge off.",
+  "Two dates with a walnut pushed into each — sweet, rich, and genuinely enough.",
+  "Brush your teeth. Mint resets your mouth and the urge usually just fades.",
+  "Step to a window or outside for two minutes. Cravings are often a dip or boredom — a small change of scene shifts it.",
+  "Half an apple with a little peanut butter — sweet, with enough substance to actually settle you.",
+];
+
+const DEFAULT_REASONS=[
+  {e:"👧", t:"To be healthy and here for my kids — and to show them how it's done."},
+  {e:"🎗️", t:"To keep the breast cancer from coming back."},
+  {e:"🛡️", t:"To lower my risk of bowel cancer, after the polyps and with it in my family."},
+  {e:"👗", t:"To lose the weight, feel like myself, and fit back into my old clothes."},
+];
+
+const todayKey=()=>new Date().toISOString().slice(0,10);
+let settings={intervalMin:60,start:"07:00",end:"21:00",sound:true,vibrate:true,notif:false,backend:""};
+let reminderOn={};
+let prog={startDate:todayKey(),days:{}};
+let lastBrazil=null;
+let running=false,deadline=0,current=null,lastId=null,recentCats=[],sugarIdx=-1;
+let reasons=DEFAULT_REASONS.slice();
+
+function todayRec(){const k=todayKey();if(!prog.days[k])prog.days[k]={dozen:{},done:[],counts:{}};return prog.days[k];}
+function dayIndex(){const d0=new Date(prog.startDate+"T00:00:00"),dn=new Date(todayKey()+"T00:00:00");return Math.min(14,Math.max(1,Math.round((dn-d0)/86400000)+1));}
+function safeReasons(rs){try{const a=JSON.parse(rs);return Array.isArray(a)&&a.length?a:DEFAULT_REASONS.slice();}catch(_){return DEFAULT_REASONS.slice();}}
+
+function load(){
+  let s=store.get("reset:settings"); if(s){try{settings=Object.assign(settings,JSON.parse(s));}catch(_){}}
+  let p=store.get("reset:progress"); if(p){try{prog=Object.assign(prog,JSON.parse(p));}catch(_){}}
+  let r=store.get("reset:reminders"); if(r){try{reminderOn=JSON.parse(r);}catch(_){}}
+  POOL.forEach(p2=>{if(!(p2.id in reminderOn))reminderOn[p2.id]=p2.on;});
+  let t=store.get("reset:timer"); if(t){try{const o=JSON.parse(t);running=o.running;deadline=o.deadline;current=o.current?byId(o.current):null;lastId=o.lastId||null;}catch(_){}}
+  lastBrazil=store.get("reset:brazil")||null;
+  let rs=store.get("reset:reasons"); reasons=rs?safeReasons(rs):DEFAULT_REASONS.slice();
+}
+function saveSettings(){store.set("reset:settings",JSON.stringify(settings));}
+function saveProgress(){store.set("reset:progress",JSON.stringify(prog));}
+function saveReminders(){store.set("reset:reminders",JSON.stringify(reminderOn));}
+function saveTimer(){store.set("reset:timer",JSON.stringify({running,deadline,current:current?current.id:null,lastId}));}
+
+function minsNow(){const d=new Date();return d.getHours()*60+d.getMinutes();}
+function toMins(h){const a=h.split(":").map(Number);return a[0]*60+a[1];}
+function inWindow(){const n=minsNow(),s=toMins(settings.start),e=toMins(settings.end);return s<=e?(n>=s&&n<e):(n>=s||n<e);}
+function isEvening(){return new Date().getHours()>=18;}
+
+function eligible(p){
+  if(!reminderOn[p.id])return false;
+  const rec=todayRec();
+  if(p.cap!=null&&(rec.counts[p.id]||0)>=p.cap)return false;
+  if(p.evening&&!isEvening())return false;
+  if(p.brazilEvery&&lastBrazil){const days=(new Date(todayKey())-new Date(lastBrazil))/86400000;if(days<p.brazilEvery)return false;}
+  return true;
+}
+function pick(opts){
+  opts=opts||{};
+  let px=POOL.filter(p=>eligible(p)&&p.id!==lastId&&(!opts.anywhere||p.anywhere));
+  if(!px.length)px=POOL.filter(p=>eligible(p)&&(!opts.anywhere||p.anywhere));
+  if(!px.length)px=POOL.filter(p=>reminderOn[p.id]&&(!opts.anywhere||p.anywhere));
+  if(!px.length)px=POOL.filter(p=>!opts.anywhere||p.anywhere);
+  if(!px.length)px=POOL.slice();
+  if(recentCats.length>=2&&recentCats[0]===recentCats[1]){const diff=px.filter(p=>p.cat!==recentCats[0]);if(diff.length)px=diff;}
+  return px[Math.floor(Math.random()*px.length)];
+}
+function setCurrent(p){current=p;lastId=p.id;recentCats.unshift(p.cat);recentCats=recentCats.slice(0,2);renderCard();}
+
+function completeCurrent(){
+  if(!current)return;
+  const rec=todayRec();
+  rec.counts[current.id]=(rec.counts[current.id]||0)+1;
+  rec.done.push({id:current.id,t:current.t,at:Date.now()});
+  if(current.satisfies)bumpDozen(current.satisfies,1);
+  if(current.brazilEvery){lastBrazil=todayKey();store.set("reset:brazil",lastBrazil);}
+  saveProgress();renderHistory();
+}
+function bumpDozen(k,n){const rec=todayRec();const d=DOZEN.find(x=>x.k===k);if(!d)return;rec.dozen[k]=Math.min(d.goal,(rec.dozen[k]||0)+n);}
+function suppressReminder(id){const rec=todayRec();const p=byId(id);if(!p)return;rec.counts[id]=p.cap||99;}
+
+let ticker=setInterval(tick,1000);
+function startTimer(){running=true;if(!current)setCurrent(pick());deadline=Date.now()+settings.intervalMin*60000;saveTimer();renderTimerBtn();tick();}
+function pauseTimer(){running=false;saveTimer();renderTimerBtn();renderCountdown();}
+function resetClock(){deadline=Date.now()+settings.intervalMin*60000;saveTimer();}
+function fire(){const p=current||pick();setCurrent(p);resetClock();alarm(p);}
+function tick(){renderCountdown();if(running&&Date.now()>=deadline){if(inWindow())fire();else resetClock();}}
+
+let audioCtx=null;
+function chime(){if(!settings.sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const now=audioCtx.currentTime;[880,1175].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=f;o.connect(g);g.connect(audioCtx.destination);const t=now+i*0.18;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.25,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);o.start(t);o.stop(t+0.55);});}catch(_){}}
+function alarm(p){chime();if(settings.vibrate&&navigator.vibrate)try{navigator.vibrate([120,60,120]);}catch(_){}
+  if(settings.notif&&"Notification"in window&&Notification.permission==="granted"){try{new Notification("Reset",{body:p.t});}catch(_){}}
+  const hero=$("hero");hero.classList.remove("fire");void hero.offsetWidth;hero.classList.add("fire");
+  $("ring").classList.add("alert");showBanner(p);}
+function showBanner(p){$("bannerE").textContent=p.e;$("bannerT").textContent=p.t;$("banner").classList.add("show");}
+function hideBanner(){$("banner").classList.remove("show");$("ring").classList.remove("alert");}
+
+async function callBackend(path,body){
+  const base=(settings.backend||"").replace(/\/+$/,"");
+  if(!base)throw new Error("no-backend");
+  const r=await fetch(base+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error("backend-"+r.status);
+  return await r.json();
+}
+
+async function logMeal(){
+  const text=$("mealText").value.trim();if(!text)return;
+  const out=$("mealOut");out.classList.remove("empty");out.innerHTML='<span class="spin"></span> Reading your meal…';
+  try{const data=await callBackend("/meal",{text});applyMeal(data);out.textContent=data.note||"Logged.";$("mealText").value="";}
+  catch(_){const off=offlineMeal(text);applyMeal(off);out.textContent=(settings.backend?"Couldn't reach Claude, matched it roughly: ":"Matched offline: ")+off.note;$("mealText").value="";}
+}
+function applyMeal(data){
+  if(data.dozen)for(const k in data.dozen){if(dozenKeys.indexOf(k)>=0)bumpDozen(k,data.dozen[k]);}
+  if(Array.isArray(data.satisfied))data.satisfied.forEach(id=>{if(byId(id))suppressReminder(id);});
+  saveProgress();renderDozen();
+}
+function offlineMeal(text){
+  const t=text.toLowerCase();const dz={};const sat=[];const hit=[];
+  const map={
+    beans:["bean","lentil","chickpea","dahl","dal","hummus","tofu","tempeh","edamame","split pea"],
+    berries:["berry","berries","blueberr","strawberr","raspberr","blackberr"],
+    fruit:["apple","pear","banana","orange","grape","mango","peach","melon"],
+    cruc:["broccoli","cabbage","kale","cauliflower","brussels","collard","rocket","watercress"],
+    greens:["spinach","greens","lettuce","chard","salad"],
+    veg:["tomato","pepper","carrot","onion","courgette","mushroom","squash","cucumber"],
+    flax:["flax","linseed"],
+    nuts:["nut","walnut","almond","seed","cashew","pistachio","peanut"],
+    spices:["turmeric","cumin","ginger","garlic","cinnamon","paprika","amla","herb","spice"],
+    grains:["rice","oats","oat","quinoa","bread","pasta","barley","bulgur","wholegrain","wholewheat"],
+    drinks:["water","tea","coffee"],
+  };
+  for(const k in map){if(map[k].some(w=>t.indexOf(w)>=0)){dz[k]=1;hit.push(k);}}
+  if(dz.nuts)sat.push("nuts");
+  if(dz.spices&&t.indexOf("turmeric")>=0)sat.push("turmeric");
+  const names=hit.map(k=>DOZEN.find(d=>d.k===k).nm.toLowerCase());
+  return {dozen:dz,satisfied:sat,note:names.length?("Counted "+names.join(", ")+"."):"I couldn't spot Daily Dozen items — tap them in by hand if you like."};
+}
+
+async function doSummary(){
+  const out=$("summaryOut");out.classList.remove("empty");out.innerHTML='<span class="spin"></span> Looking over your day…';
+  const rec=todayRec();const counts={};DOZEN.forEach(d=>counts[d.k]={got:rec.dozen[d.k]||0,goal:d.goal});
+  const done=rec.done.map(x=>x.t);
+  try{const data=await callBackend("/summary",{counts,done});out.textContent=data.text||offlineSummary();}
+  catch(_){out.textContent=offlineSummary();}
+}
+function offlineSummary(){
+  const rec=todayRec();const hit=[],miss=[];
+  DOZEN.forEach(d=>{const g=rec.dozen[d.k]||0;if(g>=d.goal)hit.push(d.nm);else if(g===0)miss.push(d.nm);});
+  let s="Today you fully hit "+(hit.length?hit.join(", "):"nothing yet")+".";
+  if(miss.length)s+="\nStill open: "+miss.join(", ")+". Even one of those before bed is a win.";
+  s+="\nReminders ticked off: "+rec.done.length+". "+(rec.done.length>6?"That's a strong day.":"A good start — keep going.");
+  return s;
+}
+
+async function doFridge(){
+  const text=$("fridgeText").value.trim();if(!text)return;
+  const out=$("fridgeOut");out.classList.remove("empty");out.innerHTML='<span class="spin"></span> Thinking of a meal…';
+  const rec=todayRec();const gaps=DOZEN.filter(d=>(rec.dozen[d.k]||0)<d.goal).map(d=>d.nm);
+  try{const data=await callBackend("/fridge",{ingredients:text,gaps});out.textContent=data.text||"(no suggestion)";}
+  catch(_){out.textContent=settings.backend?"Couldn't reach Claude just now. A simple plan: build a bowl with a whole grain, a bean, and as much of that veg as you can, plus a spoon of something tangy.":"Add your backend URL in Settings for meal ideas from Claude. For now: combine a grain, a bean and your veg into one bowl.";}
+}
+
+const $=id=>document.getElementById(id);
+function renderCard(){
+  if(!current){$("emoji").textContent="🌱";$("action").textContent="Tap start to begin";$("tag").textContent="Ready";$("tag").className="tag hydrate";$("note").textContent="";return;}
+  $("emoji").textContent=current.e;$("action").textContent=current.t;
+  $("tag").textContent=CATNAME[current.cat];
+  $("tag").className="tag "+(current.cat==="hydrate"?"hydrate":current.cat==="supp"?"supp":current.cat==="move"?"move":"breathe");
+  $("note").textContent=current.note||"";
+}
+function renderCountdown(){
+  const C=565.5;
+  if(!running){$("countdown").innerHTML='Paused — <b>tap start</b> when ready';$("ringFg").style.strokeDashoffset=0;return;}
+  if(!inWindow()){$("countdown").innerHTML='<span class="resting">Resting — outside your active hours 🌙</span>';$("ringFg").style.strokeDashoffset=0;return;}
+  const remain=Math.max(0,deadline-Date.now()),total=settings.intervalMin*60000,frac=remain/total;
+  $("ringFg").style.strokeDashoffset=(C*(1-frac)).toFixed(1);
+  const m=Math.floor(remain/60000),s=Math.floor((remain%60000)/1000);
+  $("countdown").innerHTML="Next nudge in <b>"+m+":"+String(s).padStart(2,"0")+"</b>";
+}
+function renderTimerBtn(){const b=$("btnTimer");if(running){b.textContent="⏸ Pause reminders";b.classList.add("running");}else{b.textContent="▶ Start reminders";b.classList.remove("running");}}
+function renderTrack(){const wrap=$("track");wrap.innerHTML="";const di=dayIndex();
+  for(let i=1;i<=14;i++){const pip=document.createElement("div");pip.className="pip";
+    const dk=new Date(new Date(prog.startDate+"T00:00:00").getTime()+(i-1)*86400000).toISOString().slice(0,10);
+    const rec=prog.days[dk];if(rec&&rec.done&&rec.done.length>=6)pip.classList.add("done");
+    if(i===di)pip.classList.add("today");wrap.appendChild(pip);}
+  $("dayNum").textContent=di;}
+function renderDozen(){const rec=todayRec();const wrap=$("dozen");wrap.innerHTML="";
+  DOZEN.forEach(d=>{const got=rec.dozen[d.k]||0,pct=Math.min(100,Math.round(got/d.goal*100));
+    const el=document.createElement("div");el.className="dz"+(got>=d.goal?" full":"");
+    el.innerHTML='<span class="e">'+d.e+'</span><span class="nm">'+d.nm+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="ct">'+got+"/"+d.goal+'</span><button class="plus" aria-label="add">+</button>';
+    el.querySelector(".plus").onclick=()=>{bumpDozen(d.k,1);saveProgress();renderDozen();};
+    wrap.appendChild(el);});}
+function renderReminderList(){const wrap=$("reminderList");wrap.innerHTML="";
+  ["hydrate","supp","move","breathe"].forEach(cat=>{
+    const items=POOL.filter(p=>p.cat===cat);
+    const head=document.createElement("div");head.style.cssText="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);font-weight:600;margin:14px 0 4px;";head.textContent=CATNAME[cat];wrap.appendChild(head);
+    items.forEach(p=>{const row=document.createElement("div");row.className="row";
+      row.innerHTML='<div class="lab">'+p.e+" "+p.t+(p.gp?'<span class="flag">ask GP</span>':"")+"</div>";
+      const tog=document.createElement("div");tog.className="tog"+(reminderOn[p.id]?" on":"");
+      tog.onclick=()=>{reminderOn[p.id]=!reminderOn[p.id];tog.classList.toggle("on");saveReminders();};
+      row.appendChild(tog);wrap.appendChild(row);});});}
+function renderHistory(){const wrap=$("history");wrap.innerHTML="";
+  const dates=Object.keys(prog.days).sort().reverse().slice(0,7);
+  if(!dates.length){wrap.innerHTML='<p class="hint">Nothing logged yet.</p>';return;}
+  dates.forEach(dk=>{const rec=prog.days[dk];const dozenHit=DOZEN.filter(d=>(rec.dozen[d.k]||0)>=d.goal).length;
+    const el=document.createElement("div");el.className="row";
+    const dd=new Date(dk+"T00:00:00").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
+    el.innerHTML='<div class="lab">'+dd+"<small>"+((rec.done||[]).length)+" reminders done</small></div><div style=\"font-size:12px;color:var(--sage);font-weight:600;\">"+dozenHit+"/12 dozen</div>";
+    wrap.appendChild(el);});}
+function renderReasons(){const wrap=$("reasonsView");wrap.innerHTML="";
+  reasons.forEach(r=>{const el=document.createElement("div");el.className="reason";el.innerHTML='<span class="e">'+(r.e||"•")+'</span><span>'+r.t+"</span>";wrap.appendChild(el);});
+  $("reasonsEdit").value=reasons.map(r=>r.t).join("\n");}
+function renderSettings(){
+  $("startTime").value=settings.start;$("endTime").value=settings.end;
+  $("togSound").classList.toggle("on",settings.sound);$("togVibe").classList.toggle("on",settings.vibrate);$("togNotif").classList.toggle("on",settings.notif);
+  $("backendUrl").value=settings.backend||"";
+  document.querySelectorAll("#intervalSeg button").forEach(b=>b.classList.toggle("on",Number(b.dataset.int)===settings.intervalMin));}
+
+document.getElementById("btnTimer").onclick=()=>{running?pauseTimer():startTimer();};
+document.getElementById("btnDone").onclick=()=>{completeCurrent();hideBanner();setCurrent(pick());if(running)resetClock();renderCountdown();};
+document.getElementById("btnShuffle").onclick=()=>{setCurrent(pick());hideBanner();renderCountdown();};
+document.getElementById("btnSnooze").onclick=()=>{hideBanner();deadline=Date.now()+5*60000;running=true;saveTimer();renderTimerBtn();renderCountdown();};
+document.getElementById("btnCant").onclick=()=>{setCurrent(pick({anywhere:true}));hideBanner();renderCountdown();};
+document.getElementById("bannerBtn").onclick=()=>{completeCurrent();hideBanner();setCurrent(pick());if(running)resetClock();renderCountdown();};
+
+document.querySelectorAll("#intervalSeg button").forEach(b=>b.onclick=()=>{settings.intervalMin=Number(b.dataset.int);renderSettings();saveSettings();if(running)resetClock();renderCountdown();});
+document.getElementById("startTime").onchange=e=>{settings.start=e.target.value;saveSettings();renderCountdown();};
+document.getElementById("endTime").onchange=e=>{settings.end=e.target.value;saveSettings();renderCountdown();};
+document.getElementById("togSound").onclick=function(){settings.sound=!settings.sound;this.classList.toggle("on");saveSettings();if(settings.sound)chime();};
+document.getElementById("togVibe").onclick=function(){settings.vibrate=!settings.vibrate;this.classList.toggle("on");saveSettings();};
+document.getElementById("togNotif").onclick=async function(){if(!("Notification"in window)){alert("This device doesn't support notifications.");return;}
+  if(!settings.notif){const perm=await Notification.requestPermission();settings.notif=perm==="granted";if(perm!=="granted")alert("Notifications are blocked in your browser settings.");}else settings.notif=false;
+  this.classList.toggle("on",settings.notif);saveSettings();};
+document.getElementById("backendUrl").onchange=e=>{settings.backend=e.target.value.trim();saveSettings();};
+
+document.getElementById("btnWhy").onclick=()=>document.getElementById("whyOverlay").classList.add("show");
+document.getElementById("whyClose").onclick=()=>document.getElementById("whyOverlay").classList.remove("show");
+function showSugar(){let n;do{n=Math.floor(Math.random()*SUGAR.length);}while(n===sugarIdx&&SUGAR.length>1);sugarIdx=n;document.getElementById("sugarScript").textContent=SUGAR[sugarIdx];document.getElementById("sugarOverlay").classList.add("show");}
+document.getElementById("btnSugar").onclick=showSugar;
+document.getElementById("sugarAnother").onclick=()=>{let n;do{n=Math.floor(Math.random()*SUGAR.length);}while(n===sugarIdx&&SUGAR.length>1);sugarIdx=n;document.getElementById("sugarScript").textContent=SUGAR[sugarIdx];};
+document.getElementById("sugarClose").onclick=()=>document.getElementById("sugarOverlay").classList.remove("show");
+["whyOverlay","sugarOverlay"].forEach(id=>document.getElementById(id).addEventListener("click",e=>{if(e.target.id===id)document.getElementById(id).classList.remove("show");}));
+
+document.getElementById("btnMeal").onclick=()=>{document.getElementById("mealDetails").open=true;document.getElementById("mealCard").scrollIntoView({behavior:"smooth"});document.getElementById("mealText").focus();};
+document.getElementById("btnMealSend").onclick=logMeal;
+document.getElementById("btnFridge").onclick=()=>{document.getElementById("fridgeDetails").open=true;document.getElementById("fridgeCard").scrollIntoView({behavior:"smooth"});document.getElementById("fridgeText").focus();};
+document.getElementById("btnFridgeSend").onclick=doFridge;
+document.getElementById("btnSummary").onclick=doSummary;
+
+document.getElementById("saveReasons").onclick=()=>{const lines=document.getElementById("reasonsEdit").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  if(lines.length){reasons=lines.map((t,i)=>({e:(reasons[i]&&reasons[i].e)||"💗",t:t}));store.set("reset:reasons",JSON.stringify(reasons));renderReasons();}};
+document.getElementById("resetLink").onclick=()=>{if(confirm("Start the 14 days fresh? This clears your progress.")){prog={startDate:todayKey(),days:{}};current=null;lastId=null;recentCats=[];running=false;deadline=0;lastBrazil=null;store.set("reset:brazil","");saveProgress();saveTimer();renderAll();}};
+
+function renderAll(){renderTrack();renderCard();renderDozen();renderReminderList();renderHistory();renderReasons();renderSettings();renderTimerBtn();renderCountdown();}
+
+load();
+if(running&&deadline&&Date.now()>=deadline){if(inWindow()&&current){resetClock();showBanner(current);document.getElementById("ring").classList.add("alert");}else resetClock();}
+renderAll();
+if(!settings.backend){
+  const note=document.createElement("div");note.className="setup-note";
+  note.innerHTML="👋 First time? The reminders, the why-button and the sugar-button all work right now. To switch on meal logging, the daily summary and the fridge helper, paste your Claude backend link in <b>Settings → Claude backend URL</b>.";
+  document.querySelector(".quick").after(note);
+}
+</script>
+</body>
+</html>
