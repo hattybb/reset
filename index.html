@@ -146,7 +146,7 @@
   <div class="quick">
     <button class="btn-why" id="btnWhy"><span class="q-emoji">💗</span>Why I'm doing this</button>
     <button class="btn-sugar" id="btnSugar"><span class="q-emoji">🍫</span>Sugar craving</button>
-    <button class="btn-meal" id="btnMeal"><span class="q-emoji">🎙️</span>Log a meal</button>
+    <button class="btn-meal" id="btnMeal"><span class="q-emoji">🎙️</span>Tell me anything</button>
     <button class="btn-fridge" id="btnFridge"><span class="q-emoji">🧊</span>What should I eat?</button>
   </div>
 
@@ -176,8 +176,8 @@
 
   <div class="card">
     <h2>Daily update</h2>
-    <p class="hint">Tap the box, use your keyboard mic, and tell me what's done, what's new, what's changed. I'll update the list for you.</p>
-    <textarea id="updateText" rows="3" placeholder="e.g. tick off the cat food and the toilet seat, add buy sun cream, the skip's being collected Thursday"></textarea>
+    <p class="hint">One box for everything: what you ate, what's done, what's new, how the writing went. Tap the box, use your keyboard mic, and talk — I'll sort it into the right places.</p>
+    <textarea id="updateText" rows="3" placeholder="e.g. had porridge with berries for breakfast, tick off the cat food, add buy sun cream, did 600 words on the novel"></textarea>
     <button class="btn-meal" id="updateSend" style="width:100%;margin-top:10px;">Update my list</button>
     <div class="resp empty" id="updateOut"></div>
   </div>
@@ -187,15 +187,6 @@
     <div class="dozen" id="dozen"></div>
     <button class="btn-ghost" id="btnSummary" style="width:100%;margin-top:14px;">How did I do today?</button>
     <div class="resp empty" id="summaryOut"></div>
-  </div>
-
-  <div class="card" id="mealCard">
-    <details id="mealDetails"><summary>Log a meal <span class="chev">▾</span></summary>
-      <p class="hint">Tap the box, then the <b>microphone on your keyboard</b>, and just say what you ate. Claude ticks off your Daily Dozen and switches off anything you've already covered.</p>
-      <textarea id="mealText" rows="2" placeholder="e.g. lentil dahl with spinach, brown rice and a turmeric tadka"></textarea>
-      <button class="btn-meal" id="btnMealSend" style="width:100%;margin-top:10px;">Log it</button>
-      <div class="resp empty" id="mealOut"></div>
-    </details>
   </div>
 
   <div class="card" id="fridgeCard">
@@ -371,12 +362,6 @@ async function callBackend(path,body){
   return await r.json();
 }
 
-async function logMeal(){
-  const text=$("mealText").value.trim();if(!text)return;
-  const out=$("mealOut");out.classList.remove("empty");out.innerHTML='<span class="spin"></span> Reading your meal…';
-  try{const data=await callBackend("/meal",{text});applyMeal(data);out.textContent=data.note||"Logged.";$("mealText").value="";}
-  catch(_){const off=offlineMeal(text);applyMeal(off);out.textContent=(settings.backend?"Couldn't reach Claude, matched it roughly: ":"Matched offline: ")+off.note;$("mealText").value="";}
-}
 function applyMeal(data){
   if(data.dozen)for(const k in data.dozen){if(dozenKeys.indexOf(k)>=0)bumpDozen(k,data.dozen[k]);}
   if(Array.isArray(data.satisfied))data.satisfied.forEach(id=>{if(byId(id))suppressReminder(id);});
@@ -459,8 +444,7 @@ document.getElementById("sugarAnother").onclick=()=>{let n;do{n=Math.floor(Math.
 document.getElementById("sugarClose").onclick=()=>document.getElementById("sugarOverlay").classList.remove("show");
 ["whyOverlay","sugarOverlay"].forEach(id=>document.getElementById(id).addEventListener("click",e=>{if(e.target.id===id)document.getElementById(id).classList.remove("show");}));
 
-document.getElementById("btnMeal").onclick=()=>{document.getElementById("mealDetails").open=true;document.getElementById("mealCard").scrollIntoView({behavior:"smooth"});document.getElementById("mealText").focus();};
-document.getElementById("btnMealSend").onclick=logMeal;
+document.getElementById("btnMeal").onclick=()=>{document.getElementById("updateText").scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("updateText").focus();};
 document.getElementById("btnFridge").onclick=()=>{document.getElementById("fridgeDetails").open=true;document.getElementById("fridgeCard").scrollIntoView({behavior:"smooth"});document.getElementById("fridgeText").focus();};
 document.getElementById("btnFridgeSend").onclick=doFridge;
 document.getElementById("btnSummary").onclick=doSummary;
@@ -558,9 +542,14 @@ document.getElementById("updateSend").onclick=async function(){
   const out=document.getElementById("updateOut");
   out.classList.remove("empty"); out.innerHTML='<span class="spin"></span> Updating your list…';
   try{ const d=await callBackend("/daily-update",{text:t});
+    if(d.dozen){ for(const k in d.dozen){ if(dozenKeys.indexOf(k)>=0) bumpDozen(k,d.dozen[k]); } saveProgress(); renderDozen(); }
     out.textContent=(d.reply||"Done.");
     document.getElementById("updateText").value="";
-  }catch(err){ out.textContent=settings.backend?("Couldn't reach the backend. ("+err.message+")"):"Add your backend URL in Settings first."; }
+  }catch(err){
+    const off=offlineMeal(t);
+    if(Object.keys(off.dozen).length){ applyMeal(off); out.textContent="Couldn't reach the backend, but I counted the food: "+off.note; }
+    else out.textContent=settings.backend?("Couldn't reach the backend. ("+err.message+")"):"Add your backend URL in Settings first.";
+  }
 };
 document.getElementById("btnAreaSub").onclick=()=>openArea("substack");
 document.getElementById("btnAreaNovel").onclick=()=>openArea("novel");
