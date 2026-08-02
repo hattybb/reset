@@ -230,6 +230,9 @@
         <div class="lab" style="font-size:13.5px;font-weight:600;margin-bottom:6px;">Claude backend URL</div>
         <input type="url" id="backendUrl" placeholder="https://your-name-reset.web.val.run">
         <p class="hint">Powers meal logging, the summary and the fridge helper. Paste the link from your Val Town backend. The offline features work without it.</p>
+        <div class="lab" style="font-size:13.5px;font-weight:600;margin:12px 0 6px;">App password</div>
+        <input type="url" id="appSecret" placeholder="your APP_SECRET" autocapitalize="none" autocorrect="off">
+        <p class="hint">Must match the APP_SECRET set in Val Town.</p>
       </div>
       <div style="margin-top:16px;">
         <div class="lab" style="font-size:13.5px;font-weight:600;margin-bottom:6px;">My reasons (edit freely)</div>
@@ -342,7 +345,7 @@ const DEFAULT_REASONS=[
 ];
 
 const todayKey=()=>new Date().toISOString().slice(0,10);
-let settings={intervalMin:60,start:"07:00",end:"21:00",sound:true,vibrate:true,notif:false,backend:""};
+let settings={intervalMin:60,start:"07:00",end:"21:00",sound:true,vibrate:true,notif:false,backend:"",secret:""};
 let reminderOn={};
 let prog={startDate:todayKey(),days:{}};
 let lastBrazil=null;
@@ -423,6 +426,7 @@ function hideBanner(){$("banner").classList.remove("show");$("ring").classList.r
 async function callBackend(path,body){
   const base=(settings.backend||"").replace(/\/+$/,"");
   if(!base)throw new Error("no-backend");
+  body=Object.assign({},body,{secret:settings.secret||""});
   const r=await fetch(base+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   if(!r.ok)throw new Error("backend-"+r.status);
   return await r.json();
@@ -539,6 +543,7 @@ function renderSettings(){
   $("startTime").value=settings.start;$("endTime").value=settings.end;
   $("togSound").classList.toggle("on",settings.sound);$("togVibe").classList.toggle("on",settings.vibrate);$("togNotif").classList.toggle("on",settings.notif);
   $("backendUrl").value=settings.backend||"";
+  var _asEl=document.getElementById("appSecret"); if(_asEl)_asEl.value=settings.secret||"";
   document.querySelectorAll("#intervalSeg button").forEach(b=>b.classList.toggle("on",Number(b.dataset.int)===settings.intervalMin));}
 
 document.getElementById("btnTimer").onclick=()=>{running?pauseTimer():startTimer();};
@@ -557,6 +562,7 @@ document.getElementById("togNotif").onclick=async function(){if(!("Notification"
   if(!settings.notif){const perm=await Notification.requestPermission();settings.notif=perm==="granted";if(perm!=="granted")alert("Notifications are blocked in your browser settings.");}else settings.notif=false;
   this.classList.toggle("on",settings.notif);saveSettings();};
 document.getElementById("backendUrl").onchange=e=>{settings.backend=e.target.value.trim();saveSettings();};
+document.getElementById("appSecret").onchange=e=>{settings.secret=e.target.value.trim();saveSettings();};
 
 document.getElementById("btnWhy").onclick=()=>document.getElementById("whyOverlay").classList.add("show");
 document.getElementById("whyClose").onclick=()=>document.getElementById("whyOverlay").classList.remove("show");
