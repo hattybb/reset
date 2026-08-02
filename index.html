@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Little &amp; Often</title>
+<title>Reset</title>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Little &amp; Often" />
+<meta name="apple-mobile-web-app-title" content="Reset" />
 <meta name="theme-color" content="#EEF1E8" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect width='180' height='180' rx='40' fill='%233F7A50'/%3E%3Ctext x='90' y='124' font-size='96' text-anchor='middle' fill='%23F3D98C' font-family='Georgia,serif'%3E%E2%9C%BF%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,46 +140,43 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><div class="eyebrow">The long game</div><h1>Little &amp; often</h1></div>
+    <div class="brand"><div class="eyebrow">Two-week reset</div><h1>Little &amp; often</h1></div>
+    <div class="daychip"><div class="num" id="dayNum">1</div><div class="lab">of 14</div></div>
   </header>
+  <div class="track" id="track"></div>
+
+  <div class="hero" id="hero">
+    <div class="ringwrap"><div class="ring" id="ring">
+      <svg width="200" height="200" viewBox="0 0 200 200">
+        <circle class="bg" cx="100" cy="100" r="90" fill="none" stroke-width="13"/>
+        <circle class="fg" id="ringFg" cx="100" cy="100" r="90" fill="none" stroke-width="13" stroke-dasharray="565.5" stroke-dashoffset="0"/>
+      </svg>
+      <div class="center">
+        <div class="emoji" id="emoji">🌱</div>
+        <div class="action" id="action">Tap start to begin</div>
+        <div class="tag hydrate" id="tag">Ready</div>
+      </div>
+    </div></div>
+    <div class="countdown" id="countdown">Paused — tap start when ready</div>
+    <div class="note" id="note"></div>
+    <div class="actions">
+      <button class="btn-done" id="btnDone">Done — next nudge</button>
+      <button class="btn-ghost" id="btnShuffle">Different idea</button>
+      <button class="btn-ghost" id="btnSnooze">Snooze 5 min</button>
+      <button class="btn-cant" id="btnCant">Can't do this right now → give me something I can</button>
+    </div>
+  </div>
+
+  <div class="control">
+    <button class="btn-timer" id="btnTimer">▶ Start reminders</button>
+    <div class="seg" id="intervalSeg"><button data-int="30">30 min</button><button data-int="60" class="on">60 min</button></div>
+  </div>
 
   <div class="quick">
     <button class="btn-why" id="btnWhy"><span class="q-emoji">💗</span>Why I'm doing this</button>
     <button class="btn-sugar" id="btnSugar"><span class="q-emoji">🍫</span>Sugar craving</button>
-    <button class="btn-meal" id="btnMeal"><span class="q-emoji">🎙️</span>Tell me anything</button>
+    <button class="btn-meal" id="btnMeal"><span class="q-emoji">🎙️</span>Log a meal</button>
     <button class="btn-fridge" id="btnFridge"><span class="q-emoji">🧊</span>What should I eat?</button>
-  </div>
-
-  <div class="card" id="priorityCard">
-    <h2>What should I do now?</h2>
-    <p class="hint">Reads your Notion — pipeline, priorities and writing balance — and picks one thing.</p>
-    <div class="hint" style="margin-top:10px;font-weight:600;color:var(--ink);">Energy</div>
-    <div class="seg" id="prEnergy" style="width:100%;margin-top:4px;">
-      <button data-e="wired" style="flex:1;">Wired</button><button data-e="ok" class="on" style="flex:1;">So-so</button><button data-e="wiped" style="flex:1;">Wiped</button>
-    </div>
-    <div class="hint" style="margin-top:10px;font-weight:600;color:var(--ink);">Time</div>
-    <div class="seg" id="prTime" style="width:100%;margin-top:4px;">
-      <button data-t="10" class="on" style="flex:1;">10 min</button><button data-t="30" style="flex:1;">30 min</button><button data-t="60" style="flex:1;">An hour</button>
-    </div>
-    <button id="btnPriority" style="width:100%;margin-top:12px;background:var(--gold);color:#3a2c00;">Tell me</button>
-    <div class="resp empty" id="priorityOut"></div>
-  </div>
-
-  <div class="card">
-    <h2>Your areas</h2>
-    <div class="quick" style="margin-top:4px;">
-      <button class="btn-fridge" id="btnAreaSub"><span class="q-emoji">✍️</span>Substack</button>
-      <button class="btn-fridge" id="btnAreaNovel"><span class="q-emoji">📖</span>Novel</button>
-      <button class="btn-fridge" id="btnAreaTasks" style="grid-column:1 / -1;"><span class="q-emoji">🏠</span>House, family &amp; life list</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Daily update</h2>
-    <p class="hint">One box for everything: what you ate, what's done, what's new, how the writing went. Tap the box, use your keyboard mic, and talk — I'll sort it into the right places.</p>
-    <textarea id="updateText" rows="3" placeholder="e.g. had porridge with berries for breakfast, tick off the cat food, add buy sun cream, did 600 words on the novel"></textarea>
-    <button class="btn-meal" id="updateSend" style="width:100%;margin-top:10px;">Update my list</button>
-    <div class="resp empty" id="updateOut"></div>
   </div>
 
   <div class="card">
@@ -187,6 +184,15 @@
     <div class="dozen" id="dozen"></div>
     <button class="btn-ghost" id="btnSummary" style="width:100%;margin-top:14px;">How did I do today?</button>
     <div class="resp empty" id="summaryOut"></div>
+  </div>
+
+  <div class="card" id="mealCard">
+    <details id="mealDetails"><summary>Log a meal <span class="chev">▾</span></summary>
+      <p class="hint">Tap the box, then the <b>microphone on your keyboard</b>, and just say what you ate. Claude ticks off your Daily Dozen and switches off anything you've already covered.</p>
+      <textarea id="mealText" rows="2" placeholder="e.g. lentil dahl with spinach, brown rice and a turmeric tadka"></textarea>
+      <button class="btn-meal" id="btnMealSend" style="width:100%;margin-top:10px;">Log it</button>
+      <div class="resp empty" id="mealOut"></div>
+    </details>
   </div>
 
   <div class="card" id="fridgeCard">
@@ -199,6 +205,13 @@
   </div>
 
   <div class="card">
+    <details><summary>Reminders on the list <span class="chev">▾</span></summary>
+      <p class="hint">Turn items on or off. The ones marked <span class="flag">ask GP</span> are the concentrated spice/botanical doses — flip them on once your doctor's happy.</p>
+      <div id="reminderList"></div>
+    </details>
+  </div>
+
+  <div class="card">
     <details><summary>History <span class="chev">▾</span></summary>
       <div id="history" style="margin-top:10px;"></div>
     </details>
@@ -207,6 +220,11 @@
   <div class="card">
     <details><summary>Settings <span class="chev">▾</span></summary>
       <div style="margin-top:8px;">
+        <div class="row"><div class="lab">Active hours <small>No nudges outside this</small></div>
+          <div style="display:flex;gap:6px;align-items:center;"><input type="time" id="startTime" value="07:00"><span>–</span><input type="time" id="endTime" value="21:00"></div></div>
+        <div class="row"><div class="lab">Chime</div><div class="tog on" id="togSound"></div></div>
+        <div class="row"><div class="lab">Vibrate</div><div class="tog on" id="togVibe"></div></div>
+        <div class="row"><div class="lab">Phone notifications</div><div class="tog" id="togNotif"></div></div>
       </div>
       <div style="margin-top:16px;">
         <div class="lab" style="font-size:13.5px;font-weight:600;margin-bottom:6px;">Claude backend URL</div>
@@ -221,15 +239,8 @@
     </details>
   </div>
 
-  <div class="foot">Small steps, most days. <br><span class="reset-link" id="resetLink">Clear my tracked history</span></div>
+  <div class="foot">A gentle reset, not a crash. <br><span class="reset-link" id="resetLink">Start the 14 days over</span></div>
 </div>
-
-<div class="overlay" id="areaOverlay"><div class="sheet">
-  <div class="sub" id="areaSub">Area</div>
-  <h3 id="areaTitle">—</h3>
-  <div id="areaBody" style="font-size:14px;line-height:1.5;"></div>
-  <button class="close" id="areaClose" style="margin-top:16px;">Close</button>
-</div></div>
 
 <div class="overlay" id="whyOverlay"><div class="sheet">
   <div class="sub">Why I'm doing this</div>
@@ -244,6 +255,12 @@
   <div class="sugar-script" id="sugarScript"></div>
   <button class="close" id="sugarAnother">Give me another</button>
   <button class="close soft" id="sugarClose">Done, I'm good</button>
+</div></div>
+
+<div class="banner" id="banner"><div class="inner">
+  <div class="e" id="bannerE">🍵</div>
+  <div class="txt"><small>Time for a nudge</small><span id="bannerT"></span></div>
+  <button id="bannerBtn">Got it</button>
 </div></div>
 
 <script>
@@ -329,10 +346,11 @@ let settings={intervalMin:60,start:"07:00",end:"21:00",sound:true,vibrate:true,n
 let reminderOn={};
 let prog={startDate:todayKey(),days:{}};
 let lastBrazil=null;
-let sugarIdx=-1;
+let running=false,deadline=0,current=null,lastId=null,recentCats=[],sugarIdx=-1;
 let reasons=DEFAULT_REASONS.slice();
 
 function todayRec(){const k=todayKey();if(!prog.days[k])prog.days[k]={dozen:{},done:[],counts:{}};return prog.days[k];}
+function dayIndex(){const d0=new Date(prog.startDate+"T00:00:00"),dn=new Date(todayKey()+"T00:00:00");return Math.min(14,Math.max(1,Math.round((dn-d0)/86400000)+1));}
 function safeReasons(rs){try{const a=JSON.parse(rs);return Array.isArray(a)&&a.length?a:DEFAULT_REASONS.slice();}catch(_){return DEFAULT_REASONS.slice();}}
 
 function load(){
@@ -340,19 +358,67 @@ function load(){
   let p=store.get("reset:progress"); if(p){try{prog=Object.assign(prog,JSON.parse(p));}catch(_){}}
   let r=store.get("reset:reminders"); if(r){try{reminderOn=JSON.parse(r);}catch(_){}}
   POOL.forEach(p2=>{if(!(p2.id in reminderOn))reminderOn[p2.id]=p2.on;});
+  let t=store.get("reset:timer"); if(t){try{const o=JSON.parse(t);running=o.running;deadline=o.deadline;current=o.current?byId(o.current):null;lastId=o.lastId||null;}catch(_){}}
   lastBrazil=store.get("reset:brazil")||null;
   let rs=store.get("reset:reasons"); reasons=rs?safeReasons(rs):DEFAULT_REASONS.slice();
 }
 function saveSettings(){store.set("reset:settings",JSON.stringify(settings));}
 function saveProgress(){store.set("reset:progress",JSON.stringify(prog));}
 function saveReminders(){store.set("reset:reminders",JSON.stringify(reminderOn));}
+function saveTimer(){store.set("reset:timer",JSON.stringify({running,deadline,current:current?current.id:null,lastId}));}
 
+function minsNow(){const d=new Date();return d.getHours()*60+d.getMinutes();}
+function toMins(h){const a=h.split(":").map(Number);return a[0]*60+a[1];}
+function inWindow(){const n=minsNow(),s=toMins(settings.start),e=toMins(settings.end);return s<=e?(n>=s&&n<e):(n>=s||n<e);}
+function isEvening(){return new Date().getHours()>=18;}
 
+function eligible(p){
+  if(!reminderOn[p.id])return false;
+  const rec=todayRec();
+  if(p.cap!=null&&(rec.counts[p.id]||0)>=p.cap)return false;
+  if(p.evening&&!isEvening())return false;
+  if(p.brazilEvery&&lastBrazil){const days=(new Date(todayKey())-new Date(lastBrazil))/86400000;if(days<p.brazilEvery)return false;}
+  return true;
+}
+function pick(opts){
+  opts=opts||{};
+  let px=POOL.filter(p=>eligible(p)&&p.id!==lastId&&(!opts.anywhere||p.anywhere));
+  if(!px.length)px=POOL.filter(p=>eligible(p)&&(!opts.anywhere||p.anywhere));
+  if(!px.length)px=POOL.filter(p=>reminderOn[p.id]&&(!opts.anywhere||p.anywhere));
+  if(!px.length)px=POOL.filter(p=>!opts.anywhere||p.anywhere);
+  if(!px.length)px=POOL.slice();
+  if(recentCats.length>=2&&recentCats[0]===recentCats[1]){const diff=px.filter(p=>p.cat!==recentCats[0]);if(diff.length)px=diff;}
+  return px[Math.floor(Math.random()*px.length)];
+}
+function setCurrent(p){current=p;lastId=p.id;recentCats.unshift(p.cat);recentCats=recentCats.slice(0,2);renderCard();}
 
+function completeCurrent(){
+  if(!current)return;
+  const rec=todayRec();
+  rec.counts[current.id]=(rec.counts[current.id]||0)+1;
+  rec.done.push({id:current.id,t:current.t,at:Date.now()});
+  if(current.satisfies)bumpDozen(current.satisfies,1);
+  if(current.brazilEvery){lastBrazil=todayKey();store.set("reset:brazil",lastBrazil);}
+  saveProgress();renderHistory();
+}
 function bumpDozen(k,n){const rec=todayRec();const d=DOZEN.find(x=>x.k===k);if(!d)return;rec.dozen[k]=Math.min(d.goal,(rec.dozen[k]||0)+n);}
 function suppressReminder(id){const rec=todayRec();const p=byId(id);if(!p)return;rec.counts[id]=p.cap||99;}
 
+let ticker=setInterval(tick,1000);
+function startTimer(){running=true;if(!current)setCurrent(pick());deadline=Date.now()+settings.intervalMin*60000;saveTimer();renderTimerBtn();tick();}
+function pauseTimer(){running=false;saveTimer();renderTimerBtn();renderCountdown();}
+function resetClock(){deadline=Date.now()+settings.intervalMin*60000;saveTimer();}
+function fire(){const p=current||pick();setCurrent(p);resetClock();alarm(p);}
+function tick(){renderCountdown();if(running&&Date.now()>=deadline){if(inWindow())fire();else resetClock();}}
 
+let audioCtx=null;
+function chime(){if(!settings.sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const now=audioCtx.currentTime;[880,1175].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=f;o.connect(g);g.connect(audioCtx.destination);const t=now+i*0.18;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.25,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);o.start(t);o.stop(t+0.55);});}catch(_){}}
+function alarm(p){chime();if(settings.vibrate&&navigator.vibrate)try{navigator.vibrate([120,60,120]);}catch(_){}
+  if(settings.notif&&"Notification"in window&&Notification.permission==="granted"){try{new Notification("Reset",{body:p.t});}catch(_){}}
+  const hero=$("hero");hero.classList.remove("fire");void hero.offsetWidth;hero.classList.add("fire");
+  $("ring").classList.add("alert");showBanner(p);}
+function showBanner(p){$("bannerE").textContent=p.e;$("bannerT").textContent=p.t;$("banner").classList.add("show");}
+function hideBanner(){$("banner").classList.remove("show");$("ring").classList.remove("alert");}
 
 async function callBackend(path,body){
   const base=(settings.backend||"").replace(/\/+$/,"");
@@ -362,6 +428,12 @@ async function callBackend(path,body){
   return await r.json();
 }
 
+async function logMeal(){
+  const text=$("mealText").value.trim();if(!text)return;
+  const out=$("mealOut");out.classList.remove("empty");out.innerHTML='<span class="spin"></span> Reading your meal…';
+  try{const data=await callBackend("/meal",{text});applyMeal(data);out.textContent=data.note||"Logged.";$("mealText").value="";}
+  catch(_){const off=offlineMeal(text);applyMeal(off);out.textContent=(settings.backend?"Couldn't reach Claude, matched it roughly: ":"Matched offline: ")+off.note;$("mealText").value="";}
+}
 function applyMeal(data){
   if(data.dozen)for(const k in data.dozen){if(dozenKeys.indexOf(k)>=0)bumpDozen(k,data.dozen[k]);}
   if(Array.isArray(data.satisfied))data.satisfied.forEach(id=>{if(byId(id))suppressReminder(id);});
@@ -414,26 +486,76 @@ async function doFridge(){
 }
 
 const $=id=>document.getElementById(id);
+function renderCard(){
+  if(!current){$("emoji").textContent="🌱";$("action").textContent="Tap start to begin";$("tag").textContent="Ready";$("tag").className="tag hydrate";$("note").textContent="";return;}
+  $("emoji").textContent=current.e;$("action").textContent=current.t;
+  $("tag").textContent=CATNAME[current.cat];
+  $("tag").className="tag "+(current.cat==="hydrate"?"hydrate":current.cat==="supp"?"supp":current.cat==="move"?"move":"breathe");
+  $("note").textContent=current.note||"";
+}
+function renderCountdown(){
+  const C=565.5;
+  if(!running){$("countdown").innerHTML='Paused — <b>tap start</b> when ready';$("ringFg").style.strokeDashoffset=0;return;}
+  if(!inWindow()){$("countdown").innerHTML='<span class="resting">Resting — outside your active hours 🌙</span>';$("ringFg").style.strokeDashoffset=0;return;}
+  const remain=Math.max(0,deadline-Date.now()),total=settings.intervalMin*60000,frac=remain/total;
+  $("ringFg").style.strokeDashoffset=(C*(1-frac)).toFixed(1);
+  const m=Math.floor(remain/60000),s=Math.floor((remain%60000)/1000);
+  $("countdown").innerHTML="Next nudge in <b>"+m+":"+String(s).padStart(2,"0")+"</b>";
+}
+function renderTimerBtn(){const b=$("btnTimer");if(running){b.textContent="⏸ Pause reminders";b.classList.add("running");}else{b.textContent="▶ Start reminders";b.classList.remove("running");}}
+function renderTrack(){const wrap=$("track");wrap.innerHTML="";const di=dayIndex();
+  for(let i=1;i<=14;i++){const pip=document.createElement("div");pip.className="pip";
+    const dk=new Date(new Date(prog.startDate+"T00:00:00").getTime()+(i-1)*86400000).toISOString().slice(0,10);
+    const rec=prog.days[dk];if(rec&&rec.done&&rec.done.length>=6)pip.classList.add("done");
+    if(i===di)pip.classList.add("today");wrap.appendChild(pip);}
+  $("dayNum").textContent=di;}
 function renderDozen(){const rec=todayRec();const wrap=$("dozen");wrap.innerHTML="";
   DOZEN.forEach(d=>{const got=rec.dozen[d.k]||0,pct=Math.min(100,Math.round(got/d.goal*100));
     const el=document.createElement("div");el.className="dz"+(got>=d.goal?" full":"");
     el.innerHTML='<span class="e">'+d.e+'</span><span class="nm">'+d.nm+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span class="ct">'+got+"/"+d.goal+'</span><button class="plus" aria-label="add">+</button>';
     el.querySelector(".plus").onclick=()=>{bumpDozen(d.k,1);saveProgress();renderDozen();};
     wrap.appendChild(el);});}
+function renderReminderList(){const wrap=$("reminderList");wrap.innerHTML="";
+  ["hydrate","supp","move","breathe"].forEach(cat=>{
+    const items=POOL.filter(p=>p.cat===cat);
+    const head=document.createElement("div");head.style.cssText="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);font-weight:600;margin:14px 0 4px;";head.textContent=CATNAME[cat];wrap.appendChild(head);
+    items.forEach(p=>{const row=document.createElement("div");row.className="row";
+      row.innerHTML='<div class="lab">'+p.e+" "+p.t+(p.gp?'<span class="flag">ask GP</span>':"")+"</div>";
+      const tog=document.createElement("div");tog.className="tog"+(reminderOn[p.id]?" on":"");
+      tog.onclick=()=>{reminderOn[p.id]=!reminderOn[p.id];tog.classList.toggle("on");saveReminders();};
+      row.appendChild(tog);wrap.appendChild(row);});});}
 function renderHistory(){const wrap=$("history");wrap.innerHTML="";
   const dates=Object.keys(prog.days).sort().reverse().slice(0,7);
   if(!dates.length){wrap.innerHTML='<p class="hint">Nothing logged yet.</p>';return;}
   dates.forEach(dk=>{const rec=prog.days[dk];const dozenHit=DOZEN.filter(d=>(rec.dozen[d.k]||0)>=d.goal).length;
     const el=document.createElement("div");el.className="row";
     const dd=new Date(dk+"T00:00:00").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
-    el.innerHTML='<div class="lab">'+dd+'</div><div style="font-size:12px;color:var(--sage);font-weight:600;">'+dozenHit+"/12 dozen</div>";
+    el.innerHTML='<div class="lab">'+dd+"<small>"+((rec.done||[]).length)+" reminders done</small></div><div style=\"font-size:12px;color:var(--sage);font-weight:600;\">"+dozenHit+"/12 dozen</div>";
     wrap.appendChild(el);});}
 function renderReasons(){const wrap=$("reasonsView");wrap.innerHTML="";
   reasons.forEach(r=>{const el=document.createElement("div");el.className="reason";el.innerHTML='<span class="e">'+(r.e||"•")+'</span><span>'+r.t+"</span>";wrap.appendChild(el);});
   $("reasonsEdit").value=reasons.map(r=>r.t).join("\n");}
-function renderSettings(){ $("backendUrl").value=settings.backend||""; }
+function renderSettings(){
+  $("startTime").value=settings.start;$("endTime").value=settings.end;
+  $("togSound").classList.toggle("on",settings.sound);$("togVibe").classList.toggle("on",settings.vibrate);$("togNotif").classList.toggle("on",settings.notif);
+  $("backendUrl").value=settings.backend||"";
+  document.querySelectorAll("#intervalSeg button").forEach(b=>b.classList.toggle("on",Number(b.dataset.int)===settings.intervalMin));}
 
+document.getElementById("btnTimer").onclick=()=>{running?pauseTimer():startTimer();};
+document.getElementById("btnDone").onclick=()=>{completeCurrent();hideBanner();setCurrent(pick());if(running)resetClock();renderCountdown();};
+document.getElementById("btnShuffle").onclick=()=>{setCurrent(pick());hideBanner();renderCountdown();};
+document.getElementById("btnSnooze").onclick=()=>{hideBanner();deadline=Date.now()+5*60000;running=true;saveTimer();renderTimerBtn();renderCountdown();};
+document.getElementById("btnCant").onclick=()=>{setCurrent(pick({anywhere:true}));hideBanner();renderCountdown();};
+document.getElementById("bannerBtn").onclick=()=>{completeCurrent();hideBanner();setCurrent(pick());if(running)resetClock();renderCountdown();};
 
+document.querySelectorAll("#intervalSeg button").forEach(b=>b.onclick=()=>{settings.intervalMin=Number(b.dataset.int);renderSettings();saveSettings();if(running)resetClock();renderCountdown();});
+document.getElementById("startTime").onchange=e=>{settings.start=e.target.value;saveSettings();renderCountdown();};
+document.getElementById("endTime").onchange=e=>{settings.end=e.target.value;saveSettings();renderCountdown();};
+document.getElementById("togSound").onclick=function(){settings.sound=!settings.sound;this.classList.toggle("on");saveSettings();if(settings.sound)chime();};
+document.getElementById("togVibe").onclick=function(){settings.vibrate=!settings.vibrate;this.classList.toggle("on");saveSettings();};
+document.getElementById("togNotif").onclick=async function(){if(!("Notification"in window)){alert("This device doesn't support notifications.");return;}
+  if(!settings.notif){const perm=await Notification.requestPermission();settings.notif=perm==="granted";if(perm!=="granted")alert("Notifications are blocked in your browser settings.");}else settings.notif=false;
+  this.classList.toggle("on",settings.notif);saveSettings();};
 document.getElementById("backendUrl").onchange=e=>{settings.backend=e.target.value.trim();saveSettings();};
 
 document.getElementById("btnWhy").onclick=()=>document.getElementById("whyOverlay").classList.add("show");
@@ -444,152 +566,24 @@ document.getElementById("sugarAnother").onclick=()=>{let n;do{n=Math.floor(Math.
 document.getElementById("sugarClose").onclick=()=>document.getElementById("sugarOverlay").classList.remove("show");
 ["whyOverlay","sugarOverlay"].forEach(id=>document.getElementById(id).addEventListener("click",e=>{if(e.target.id===id)document.getElementById(id).classList.remove("show");}));
 
-document.getElementById("btnMeal").onclick=()=>{document.getElementById("updateText").scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("updateText").focus();};
+document.getElementById("btnMeal").onclick=()=>{document.getElementById("mealDetails").open=true;document.getElementById("mealCard").scrollIntoView({behavior:"smooth"});document.getElementById("mealText").focus();};
+document.getElementById("btnMealSend").onclick=logMeal;
 document.getElementById("btnFridge").onclick=()=>{document.getElementById("fridgeDetails").open=true;document.getElementById("fridgeCard").scrollIntoView({behavior:"smooth"});document.getElementById("fridgeText").focus();};
 document.getElementById("btnFridgeSend").onclick=doFridge;
 document.getElementById("btnSummary").onclick=doSummary;
 
-/* ---- area detail pages ---- */
-function daysUntil(d){ if(!d) return null; const t=new Date(d+"T00:00:00")-new Date(new Date().toISOString().slice(0,10)+"T00:00:00"); return Math.round(t/86400000); }
-function dueBadge(days){
-  if(days==null) return "";
-  const col=days<0?"#B5483A":days<=4?"#B5483A":days<=10?"#DDA01F":"#3F7A50";
-  const label=days<0?(Math.abs(days)+"d overdue"):days===0?"today":("in "+days+"d");
-  return '<span style="font-size:11px;font-weight:700;color:#fff;background:'+col+';padding:2px 7px;border-radius:7px;margin-left:6px;white-space:nowrap;">'+label+'</span>';
-}
-function fmtText(t){ return (t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n## (.*)/g,'<div style="font-weight:700;margin:12px 0 4px;">$1</div>').replace(/\n- /g,'<br>• ').replace(/\n/g,'<br>'); }
-async function openArea(area){
-  const ov=document.getElementById("areaOverlay");
-  document.getElementById("areaSub").textContent=area==="substack"?"Substack":"Novel";
-  document.getElementById("areaTitle").textContent=area==="substack"?"The pipeline":"Where it stands";
-  const body=document.getElementById("areaBody");
-  body.innerHTML='<span class="spin"></span> Reading your Notion…';
-  ov.classList.add("show");
-  try{
-    const d=await callBackend("/area",{area});
-    if(area==="substack"){
-      const rows=(d.rows||[]);
-      const dateKey=r=>{for(const k in r){if(/publish/i.test(k)&&/\d{4}-/.test(r[k]))return r[k];}return "";};
-      const readKey=r=>{for(const k in r){if(/read/i.test(k)&&/\d{4}-/.test(r[k]))return r[k];}return "";};
-      rows.sort((a,b)=>(dateKey(a)||"9999").localeCompare(dateKey(b)||"9999"));
-      if(!rows.length){body.innerHTML="Nothing unpublished in the pipeline — either it's empty or everything's out. 🎉";return;}
-      let h="";
-      rows.forEach(r=>{
-        const pub=dateKey(r), read=readKey(r);
-        const status=r.Status||r.status||"";
-        h+='<div style="padding:10px 0;border-bottom:1px solid var(--line);">'
-          +'<div style="font-weight:600;">'+(r.title||"(untitled)")+dueBadge(daysUntil(pub))+'</div>'
-          +'<div style="font-size:12px;color:var(--ink-soft);margin-top:3px;">'
-          +(status?('Status: '+status):'')
-          +(pub?(' · publish '+pub):'')
-          +(read?('<br>📚 read by '+read+' '+dueBadge(daysUntil(read))):'')
-          +'</div></div>';
-      });
-      body.innerHTML=h;
-    }else{
-      body.innerHTML=fmtText(d.text)+(d.balance?('<div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sage);">'+fmtText(d.balance)+'</div>'):'');
-    }
-  }catch(err){
-    body.textContent=settings.backend?("Couldn't reach the backend. ("+err.message+")"):"Add your backend URL in Settings first.";
-  }
-}
-function renderTasksPage(rows,body){
-  const open=rows.filter(r=>(r.Status||"")!=="Done");
-  if(!open.length){body.innerHTML="Nothing open — the list is clear. 🎉";return;}
-  const withDue=open.filter(r=>r.due).sort((a,b)=>a.due.localeCompare(b.due));
-  const urgent=withDue.filter(r=>{const d=daysUntil(r.due);return d!=null&&d<=4;});
-  let h="";
-  if(urgent.length){
-    h+='<div style="background:#fdeeec;border:1px solid #f0c8c1;border-radius:12px;padding:10px 12px;margin-bottom:12px;">'
-      +'<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#B5483A;margin-bottom:6px;">Do these first</div>'
-      +urgent.map(r=>taskRow(r,true)).join("")+'</div>';
-  }
-  const AREAS=["House","Family","Admin","People","Self"];
-  AREAS.forEach(a=>{
-    const items=open.filter(r=>(r.Area||"")===a&&!urgent.includes(r));
-    if(!items.length)return;
-    items.sort((x,y)=>((x.due||"9999")).localeCompare(y.due||"9999"));
-    h+='<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sage);margin:12px 0 4px;">'+a+'</div>'
-      +items.map(r=>taskRow(r,false)).join("");
-  });
-  body.innerHTML=h;
-  body.querySelectorAll(".tick-task").forEach(el=>el.onclick=async function(){
-    this.style.opacity=.4;
-    try{ await callBackend("/task-done",{pageId:this.dataset.id}); this.closest(".taskrow").style.textDecoration="line-through"; this.closest(".taskrow").style.opacity=.45; }
-    catch(_){ this.style.opacity=1; alert("Couldn't tick that off — try again."); }
-  });
-}
-function taskRow(r,red){
-  const flags=(r.Flags||"");
-  const flagBit=flags?('<span style="font-size:10px;color:var(--clay);background:#f6e7e4;padding:1px 6px;border-radius:6px;margin-left:5px;">'+flags+'</span>'):'';
-  return '<div class="taskrow" style="display:flex;gap:9px;align-items:flex-start;padding:7px 0;'+(red?'':'border-bottom:1px solid var(--line);')+'">'
-    +'<div class="tick-task" data-id="'+r.id+'" style="width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);background:#fff;flex:none;cursor:pointer;margin-top:1px;"></div>'
-    +'<div style="flex:1;font-size:13.5px;line-height:1.35;">'+(r.title||"(untitled)")+dueBadge(daysUntil(r.due))+flagBit
-    +(r.Notes?('<div style="font-size:11.5px;color:var(--ink-faint);margin-top:2px;">'+r.Notes+'</div>'):'')+'</div></div>';
-}
-document.getElementById("btnAreaTasks").onclick=async()=>{
-  const ov=document.getElementById("areaOverlay");
-  document.getElementById("areaSub").textContent="House, family & life";
-  document.getElementById("areaTitle").textContent="The list";
-  const body=document.getElementById("areaBody");
-  body.innerHTML='<span class="spin"></span> Reading your list…';
-  ov.classList.add("show");
-  try{ const d=await callBackend("/area",{area:"tasks"}); renderTasksPage(d.rows||[],body); }
-  catch(err){ body.textContent=settings.backend?("Couldn't reach the backend. ("+err.message+")"):"Add your backend URL in Settings first."; }
-};
-document.getElementById("updateSend").onclick=async function(){
-  const t=document.getElementById("updateText").value.trim(); if(!t)return;
-  const out=document.getElementById("updateOut");
-  out.classList.remove("empty"); out.innerHTML='<span class="spin"></span> Updating your list…';
-  try{ const d=await callBackend("/daily-update",{text:t});
-    if(d.dozen){ for(const k in d.dozen){ if(dozenKeys.indexOf(k)>=0) bumpDozen(k,d.dozen[k]); } saveProgress(); renderDozen(); }
-    out.textContent=(d.reply||"Done.");
-    document.getElementById("updateText").value="";
-  }catch(err){
-    const off=offlineMeal(t);
-    if(Object.keys(off.dozen).length){ applyMeal(off); out.textContent="Couldn't reach the backend, but I counted the food: "+off.note; }
-    else out.textContent=settings.backend?("Couldn't reach the backend. ("+err.message+")"):"Add your backend URL in Settings first.";
-  }
-};
-document.getElementById("btnAreaSub").onclick=()=>openArea("substack");
-document.getElementById("btnAreaNovel").onclick=()=>openArea("novel");
-document.getElementById("areaClose").onclick=()=>document.getElementById("areaOverlay").classList.remove("show");
-document.getElementById("areaOverlay").addEventListener("click",e=>{if(e.target.id==="areaOverlay")document.getElementById("areaOverlay").classList.remove("show");});
-
-/* ---- priority engine ---- */
-let prEnergy="ok", prTime="10";
-document.querySelectorAll("#prEnergy button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("#prEnergy button").forEach(x=>x.classList.remove("on"));b.classList.add("on");prEnergy=b.dataset.e;});
-document.querySelectorAll("#prTime button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("#prTime button").forEach(x=>x.classList.remove("on"));b.classList.add("on");prTime=b.dataset.t;});
-document.getElementById("btnPriority").onclick=async function(){
-  const out=document.getElementById("priorityOut");
-  out.classList.remove("empty");out.innerHTML='<span class="spin"></span> Reading your Notion…';
-  try{
-    const d=await callBackend("/priority",{energy:prEnergy,minutes:prTime});
-    const col=d.urgency==="red"?"#B5483A":d.urgency==="amber"?"#DDA01F":"#3F7A50";
-    let h='<div style="font-weight:700;font-size:16px;line-height:1.3;color:'+col+'">'+(d.headline||"—")+'</div>';
-    if(d.why) h+='<div style="margin-top:6px;">'+d.why+'</div>';
-    if(Array.isArray(d.next)&&d.next.length) h+='<div style="margin-top:10px;font-size:13px;color:var(--ink-soft);"><b>Then:</b><br>'+d.next.map(x=>"• "+x).join("<br>")+'</div>';
-    if(d.health) h+='<div style="margin-top:10px;padding:8px 11px;background:#eef4ec;border:1px solid #cfdccb;border-radius:11px;font-size:13px;">🌿 '+d.health+'</div>';
-    if(d.balance) h+='<div style="margin-top:10px;font-size:12.5px;color:var(--sage);font-style:italic;">'+d.balance+'</div>';
-    out.innerHTML=h;
-  }catch(err){
-    out.textContent=settings.backend?"Couldn't reach the backend just now. ("+err.message+")":"Add your backend URL in Settings first.";
-  }
-};
-
 document.getElementById("saveReasons").onclick=()=>{const lines=document.getElementById("reasonsEdit").value.split("\n").map(s=>s.trim()).filter(Boolean);
   if(lines.length){reasons=lines.map((t,i)=>({e:(reasons[i]&&reasons[i].e)||"💗",t:t}));store.set("reset:reasons",JSON.stringify(reasons));renderReasons();}};
-document.getElementById("resetLink").onclick=()=>{if(confirm("Clear your tracked history? This resets your logged days.")){prog={startDate:todayKey(),days:{}};lastBrazil=null;store.set("reset:brazil","");saveProgress();renderAll();}};
+document.getElementById("resetLink").onclick=()=>{if(confirm("Start the 14 days fresh? This clears your progress.")){prog={startDate:todayKey(),days:{}};current=null;lastId=null;recentCats=[];running=false;deadline=0;lastBrazil=null;store.set("reset:brazil","");saveProgress();saveTimer();renderAll();}};
 
-function renderAll(){renderDozen();renderHistory();renderReasons();renderSettings();}
+function renderAll(){renderTrack();renderCard();renderDozen();renderReminderList();renderHistory();renderReasons();renderSettings();renderTimerBtn();renderCountdown();}
 
 load();
+if(running&&deadline&&Date.now()>=deadline){if(inWindow()&&current){resetClock();showBanner(current);document.getElementById("ring").classList.add("alert");}else resetClock();}
 renderAll();
 if(!settings.backend){
   const note=document.createElement("div");note.className="setup-note";
-  note.innerHTML="👋 First time? The why-button, sugar-button and Daily Dozen all work right now. To switch on meal logging, the daily summary and the fridge helper, paste your Claude backend link in <b>Settings → Claude backend URL</b>.";
+  note.innerHTML="👋 First time? The reminders, the why-button and the sugar-button all work right now. To switch on meal logging, the daily summary and the fridge helper, paste your Claude backend link in <b>Settings → Claude backend URL</b>.";
   document.querySelector(".quick").after(note);
 }
 </script>
